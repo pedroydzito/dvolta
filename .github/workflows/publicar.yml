@@ -1,0 +1,28 @@
+# Junta os arquivos que chegam em pedaços pelo ramo "envio", confere e cria o lançamento. Depois apaga o ramo.
+name: Publicar versão
+on:
+  push:
+    branches: [envio]
+    paths: [PRONTO]
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Junta e confere
+        run: |
+          mkdir ../saida
+          for p in *.parte00; do n="${p%.parte00}"; cat "$n".parte* > "../saida/$n"; done
+          (cd ../saida && sha256sum -c "$GITHUB_WORKSPACE/SOMAS")
+      - name: Publica
+        run: |
+          V=$(cat PRONTO); git fetch -q --depth 1 origin main
+          gh release create "v$V" ../saida/* --latest --target "$(git rev-parse FETCH_HEAD)" --title "Dvolta $V" --notes-file NOVIDADES.md
+      - name: Limpa
+        run: git push origin --delete envio
