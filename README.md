@@ -25,3 +25,5 @@ Funciona com teclado e mouse ou com controle.
 ## Atualizar
 
 O jogo procura versões novas sozinho. Quando sai uma, aparece **Atualizar** no menu, e o jogo salvo continua lá.
+
+Se o teu jogo é a **1.3.0 ou mais antigo**, ele não encontra as versões novas. Baixe e instale uma vez por aqui, por cima mesmo. O jogo salvo continua lá.
